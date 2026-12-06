@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff8f1">
+<meta name="description" content="A gentle place to learn, grow and remember your worth.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>THE BEAUTIFUL ME</title>
+<style>
+:root{--cream:#fff8f1;--paper:#fffdf9;--rose:#b96f78;--rose2:#f4e2e2;--gold:#b18a50;--ink:#403631;--muted:#82756d;--line:#eadfd6}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+button,textarea{font:inherit}button{cursor:pointer}.app{max-width:680px;margin:auto;min-height:100vh;padding-bottom:84px}
+header{padding:22px 20px 12px;display:flex;align-items:center;gap:11px}
+.logo{width:42px;height:42px;border-radius:50%;background:var(--rose2);display:grid;place-items:center;color:var(--rose);font-size:22px}
+.brand{font:700 13px Arial,sans-serif;letter-spacing:1.5px}.subbrand{font:10px Arial,sans-serif;letter-spacing:1px;color:var(--muted);margin-top:4px}
+main{padding:8px 20px 24px}.hero{background:linear-gradient(145deg,#f7e7e3,#f8eee1);border-radius:25px;padding:25px 22px;margin:8px 0 22px}
+.eyebrow{font:700 10px Arial,sans-serif;letter-spacing:1.5px;color:var(--rose)}
+h1{font-size:36px;line-height:1.08;font-weight:500;margin:13px 0 10px}h2{font-size:27px;font-weight:500;margin:10px 0}h3{font-size:19px;font-weight:500;margin:0 0 7px}
+p{line-height:1.75;font-size:16px}.muted{color:var(--muted);font:13px Arial,sans-serif;line-height:1.6}
+.btn{border:0;background:var(--rose);color:white;padding:13px 18px;border-radius:13px;font:600 14px Arial,sans-serif}
+.btn.light{background:var(--rose2);color:var(--rose)}.btn.outline{background:transparent;color:var(--rose);border:1px solid var(--rose)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.card{background:var(--paper);border:1px solid #f0e7df;border-radius:18px;padding:17px;margin:12px 0}
+.progress{height:8px;border-radius:20px;background:var(--rose2);overflow:hidden;margin-top:10px}.progress span{height:100%;display:block;background:var(--rose);width:0}
+.chapter{display:flex;align-items:center;gap:12px;padding:14px;border-radius:15px;background:var(--paper);border:1px solid #f0e7df;margin:9px 0;cursor:pointer}
+.num{width:40px;height:40px;flex:none;border-radius:12px;background:var(--rose2);display:grid;place-items:center;color:var(--rose);font:bold 13px Arial}
+.chapter-title{font-size:15px}.chapter-sub{font:11px Arial;color:var(--muted);margin-top:5px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fffdf9ee;backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5}
+nav button{border:0;background:transparent;color:var(--muted);font:11px Arial;padding:12px 8px 10px;flex:1;max-width:130px}
+nav button span{display:block;font-size:20px;margin-bottom:4px}nav button.active{color:var(--rose);font-weight:bold}
+.reading{font-size:17px;line-height:1.9}.quote{background:var(--rose2);border-radius:18px;padding:20px;text-align:center;font-size:21px;line-height:1.5}
+textarea{width:100%;min-height:48vh;border:0;outline:0;resize:vertical;background:transparent;color:var(--ink);font:16px/1.8 Georgia,serif}
+input{padding:12px;border:1px solid var(--line);border-radius:10px;width:100%;font:15px Arial}
+.small{font:11px Arial;color:var(--muted)}.hide{display:none!important}
+@media(min-width:600px){main{padding-left:28px;padding-right:28px}.hero{padding:35px}h1{font-size:43px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="logo">✿</div><div><div class="brand">THE BEAUTIFUL ME</div><div class="subbrand">A JOURNEY OF SELF-DISCOVERY</div></div></header>
+<main id="screen"></main>
+<nav>
+<button data-tab="Home" class="active"><span>⌂</span>Home</button>
+<button data-tab="Book"><span>▤</span>Read</button>
+<button data-tab="Diary"><span>✎</span>Diary</button>
+<button data-tab="Affirmations"><span>♡</span>Affirm</button>
+<button data-tab="Profile"><span>◉</span>Growth</button>
+</nav>
+</div>
+<script>
+const chapters=[
+["Meet Yourself Again","Discovering who you really are",[
+"Sometimes life becomes so busy that we forget to check in with ourselves. We spend our days meeting expectations, answering requests and trying to fit into places that may not be right for us.",
+"Little by little, we can begin to measure our value by other people's opinions. We may question our appearance, our abilities or the choices that make us different. But your worth was never meant to depend on everyone's approval.",
+"Meeting yourself again begins with curiosity rather than criticism. Notice what brings you peace, what matters to you and what you want to learn. You are allowed to change, and you are allowed to grow without hating the person you are today.",
+"Give yourself the same patience you would offer someone you love. You do not need to have every answer today. A meaningful life is built one honest step at a time."
+],"I am worthy, I am learning, and I am allowed to grow.","Write down five things you appreciate about yourself. They can be qualities, choices or small acts of courage."],
+["You Are Enough","Understanding your worth",[
+"There will always be someone who seems further ahead, more confident or more accomplished. Their progress does not make your life less meaningful.",
+"Being enough does not mean you have nothing to improve. It means you do not have to earn basic respect by becoming perfect. You can work toward your goals while treating yourself with kindness right now.",
+"Try noticing the difference between a helpful desire to grow and the painful belief that you are not good enough. Growth can come from hope, not shame.",
+"Your worth is not a competition, a number or a performance. You are a person deserving of dignity, care and opportunity."
+],"I do not need to be perfect to be worthy.","Finish this sentence three times: 'I am enough because…'"],
+["The Beauty of Being Different","Accepting your uniqueness",[
+"Your interests, pace, background and way of seeing the world make your story your own. Difference is not a flaw that needs to be hidden.",
+"You may not connect with every person or fit every room. That does not mean there is something wrong with you. It may simply mean you are still finding the people and places where you can be fully yourself.",
+"Instead of asking how to become more like everyone else, ask which parts of yourself deserve more room to breathe. Your individuality can become a source of strength."
+],"I honour what makes me uniquely me.","Name one quality that makes you different and write how it could be a strength."],
+["Stop Comparing Your Life","Appreciating your own journey",[
+"Comparison often shows us somebody else's highlight beside our behind-the-scenes moments. We rarely see the full story behind another person's success.",
+"When comparison appears, pause and ask what it is telling you that you want. Perhaps it points toward a dream, a need for rest or a desire to feel included. You can learn from that feeling without using it to punish yourself.",
+"Bring your attention back to your next small step. Your timeline does not need to match anyone else's."
+],"My journey has its own pace and meaning.","Take a short break from one account or habit that makes you compare yourself. Write what you want to focus on instead."],
+["Make Peace With Your Past","Learning without living in regret",[
+"Your past is part of your story, but it is not the whole story. Everyone has moments they wish they could redo.",
+"Taking responsibility can help you learn. Constantly attacking yourself keeps you stuck. If you made a mistake, identify what you can repair, what you have learned and what you can do differently next time.",
+"Forgiveness does not mean pretending harm never happened. It can mean choosing not to let yesterday make every decision about tomorrow."
+],"I can learn from my past without living inside it.","Write one lesson from a difficult experience. Then write one kind thing you can say to your past self."],
+["The Courage to Be Yourself","Growing comfortable in your own skin",[
+"Being yourself can feel risky when you are used to pleasing others. You may worry that honest opinions or boundaries will disappoint someone.",
+"Courage is not always loud. Sometimes it is saying what you mean respectfully, wearing what feels comfortable or admitting that you need help.",
+"Start small. Each time you make a choice that reflects your values, you build trust with yourself."
+],"I give myself permission to be genuine.","Choose one small, safe way to express your real preference today."],
+["Your Mind Is Your Garden","Practising balanced self-talk",[
+"The way you speak to yourself matters. A harsh inner voice can make ordinary setbacks feel like proof that you cannot succeed.",
+"You do not need to force cheerful thoughts. Try thoughts that are fair and useful: 'This is difficult, and I can take one step.' 'I made a mistake, and I can learn.'",
+"Notice the words you repeat about yourself. Would you speak that way to a friend? If not, practise a more respectful sentence."
+],"I choose thoughts that are honest and kind.","Write down one self-critical thought and rewrite it in a fairer, kinder way."],
+["Learn to Say No","Setting boundaries without guilt",[
+"A boundary is a clear expression of what you can accept, offer or take part in. It helps protect your time, energy and values.",
+"You can care about people and still say no. You can explain briefly without defending every detail. Some people may need time to adjust, but their disappointment does not automatically mean your boundary is wrong.",
+"Healthy boundaries are respectful and consistent. They are not a way to control others; they are a way to take responsibility for your own choices."
+],"My needs and limits deserve respect.","Practise a simple sentence: 'I can't commit to that right now, but thank you for asking.'"],
+["You Deserve Respect","Recognising healthy relationships",[
+"Respect can be seen in everyday actions: listening, honesty, reliability and room for each person to have a voice.",
+"You do not have to accept repeated humiliation, threats or controlling behaviour to prove that you care. If a relationship makes you feel unsafe, reach out to someone you trust or a local support service.",
+"Healthy connection allows disagreement without cruelty. You deserve relationships where care and respect go both ways."
+],"I deserve relationships built on care and respect.","Write three qualities you want in a healthy friendship or relationship."],
+["When Life Doesn't Go as Planned","Building resilience",[
+"Plans change. Opportunities fall through. Sometimes the next step is not clear, and that uncertainty can be tiring.",
+"Resilience does not mean never feeling upset. It means allowing yourself to feel, asking for support and finding a manageable next action.",
+"Focus on what is within your influence today. A small step can help you regain direction when the whole road feels hidden."
+],"I can meet change one step at a time.","List one thing you can influence today and one thing you are choosing to release."],
+["Don't Give Up on Yourself","Finding courage in difficult seasons",[
+"There may be days when your progress feels invisible. Rest is not failure, and needing support does not make you weak.",
+"When a goal feels too big, make the next step smaller. Ask for guidance, adjust the plan or take a break and return when you can.",
+"You do not need to solve your whole future today. Keep making room for possibility."
+],"I can begin again, even with a small step.","Choose one goal and write the smallest action you can take toward it this week."],
+["Becoming Emotionally Strong","Understanding your feelings",[
+"Emotional strength is not the absence of emotion. It is the ability to notice what you feel and respond with care rather than letting every feeling make the decision.",
+"Try naming the emotion, noticing what may have triggered it and choosing what would help. Sometimes that means a conversation; sometimes it means rest, movement or support.",
+"Feelings carry information, but they are not the whole truth about who you are."
+],"I can feel deeply and still choose my next step.","Pause once today and name the feeling you are experiencing without judging it."],
+["Invest in Yourself","Growing your skills and possibilities",[
+"Investing in yourself can mean learning a skill, caring for your body, managing your money, asking questions or making time for creativity.",
+"You do not need a perfect plan. Choose something meaningful and give it regular attention. Small efforts can become confidence because they show you that you can rely on yourself.",
+"Growth is not only about achievement. It is also about becoming more capable of living in a way that reflects your values."
+],"My growth is worth my time and attention.","Choose one skill or habit you would like to develop. Plan a 15-minute first step."],
+["Become Your Own Biggest Supporter","Learning to encourage yourself",[
+"Encouragement is not pretending everything is easy. It is reminding yourself that difficulty does not erase your strengths.",
+"Celebrate effort as well as outcomes. Notice the moments you kept a promise to yourself, asked for help or tried again.",
+"Become someone you can count on: speak to yourself with respect, make realistic commitments and acknowledge your progress."
+],"I will speak to myself with encouragement and honesty.","Write a short note to yourself as if you were encouraging a dear friend."],
+["The Person You Are Becoming","Celebrating growth and embracing your future",[
+"Personal growth is not a finish line. You will keep learning, changing and discovering new parts of yourself.",
+"Look back with compassion. Notice what you understand now that you did not understand before. Even small changes matter.",
+"Carry your values into the future. You can be proud of who you are today while staying open to who you may become."
+],"I am proud of my progress and open to my possibilities.","Write a letter to your future self describing the person you hope to keep becoming."]
+]];
+const affirmations=["I am worthy of respect, care and opportunity.","I can grow without being unkind to myself.","My pace is valid, and my journey is my own.","I am allowed to learn, change and begin again.","My voice matters, and my boundaries matter.","I do not need perfection to take a meaningful step.","I can ask for help and still be strong."];
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+let done=get("done",[]),saved=get("saved",[]),tab="Home",affirm=0,chapterOpen=-1;
+function persist(){localStorage.setItem("done",JSON.stringify(done));localStorage.setItem("saved",JSON.stringify(saved))}
+function header(){return `<div class="eyebrow">A GENTLE SPACE TO GROW</div>`}
+function home(){return `${header()}<section class="hero"><div class="eyebrow">YOUR JOURNEY STARTS HERE</div><h1>Welcome to<br>your journey.</h1><p class="muted">A gentle place to learn, grow and remember your worth.</p><button class="btn" onclick="openChapter(0)">Begin reading　→</button></section><div class="row"><div><h3>Your reading journey</h3><div class="muted">${done.length} of 15 chapters completed</div></div><b style="color:var(--rose)">${Math.round(done.length/15*100)}%</b></div><div class="progress"><span style="width:${done.length/15*100}%"></span></div><section class="card"><div class="eyebrow">A LITTLE REMINDER</div><p style="font-size:20px;line-height:1.5">You do not have to become someone else to deserve love, kindness and respect.</p><button class="btn light" onclick="go('Affirmations')">Daily affirmations</button></section><button class="btn outline" style="width:100%" onclick="go('Book')">Explore all 15 chapters</button>`}
+function book(){return `${header()}<h2>Your book</h2><div class="muted">One chapter, one step, one day at a time.</div>${chapters.map((c,i)=>`<div class="chapter" onclick="openChapter(${i})"><div class="num">${String(i+1).padStart(2,"0")}</div><div style="flex:1"><div class="chapter-title">${c[0]}</div><div class="chapter-sub">${c[1]}</div></div><div>${done.includes(i)?"✓":saved.includes(i)?"♡":"›"}</div></div>`).join("")}`}
+function reader(i){let c=chapters[i];return `<button class="btn light" onclick="chapterOpen=-1;render()">← Back to the book</button><p class="eyebrow" style="margin-top:25px">CHAPTER ${String(i+1).padStart(2,"0")}</p><h1 style="font-size:32px">${c[0]}</h1><div class="muted" style="color:var(--rose)">${c[1]}</div><hr style="border:0;border-top:1px solid var(--line);margin:20px 0">${c[2].map(p=>`<p class="reading">${p}</p>`).join("")}<section class="quote"><div class="eyebrow">A MESSAGE TO YOUR HEART</div><p>${c[3]}</p></section><section class="card"><div class="eyebrow">YOUR LITTLE ASSIGNMENT</div><p>${c[4]}</p></section><div class="row"><button class="btn light" onclick="toggleSave(${i})">${saved.includes(i)?"♥ Saved":"♡ Save chapter"}</button><button class="btn" onclick="markDone(${i})">${done.includes(i)?"✓ Completed":"Mark complete"}</button></div>`}
+function diary(){return `<h2>My personal diary</h2><div class="muted">A private space to put your thoughts into words.</div><p class="eyebrow" style="margin-top:22px">${new Date().toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long",year:"numeric"})}</p><section class="card"><h3>What is on your mind today?</h3><textarea id="journal" placeholder="Write freely. There is no perfect way to express what you feel…">${escapeHtml(localStorage.getItem("journal")||"")}</textarea></section><div class="small">Your diary is saved on this device as you type. It is not uploaded.</div>`}
+function affirmation(){return `<div style="min-height:65vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center"><div style="font-size:42px;color:var(--gold)">✿</div><div class="eyebrow">A MOMENT FOR YOU</div><h2 style="font-size:29px;line-height:1.5;margin:24px 0">${affirmations[affirm]}</h2><p class="muted">Take a breath. Read it slowly. Let the words settle.</p><button class="btn" onclick="affirm=(affirm+1)%affirmations.length;render()">Another affirmation　↻</button></div>`}
+function profile(){return `${header()}<h2>Your growth</h2><div class="muted">Every small step counts.</div><section class="card"><div class="row"><div><div class="eyebrow">CHAPTERS READ</div><h2>${done.length} / 15</h2></div><div><div class="eyebrow">SAVED CHAPTERS</div><h2>${saved.length}</h2></div></div></section><section class="hero"><div class="eyebrow">A NOTE TO REMEMBER</div><p style="font-size:21px;line-height:1.5">Growth is not a race. You are allowed to take your time, pause, and begin again.</p></section><div class="muted">THE BEAUTIFUL ME · Version 1.0<br>Free personal-growth reading app.<br>Your diary, bookmarks and reading progress are stored on this device. No account is needed.</div>`}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function render(){let el=document.getElementById("screen");el.innerHTML=chapterOpen>=0?reader(chapterOpen):tab==="Home"?home():tab==="Book"?book():tab==="Diary"?diary():tab==="Affirmations"?affirmation():profile();document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));let j=document.getElementById("journal");if(j)j.addEventListener("input",()=>localStorage.setItem("journal",j.value))}
+function go(t){chapterOpen=-1;tab=t;render()}function openChapter(i){chapterOpen=i;render()}function markDone(i){if(!done.includes(i))done.push(i);persist();render()}function toggleSave(i){saved=saved.includes(i)?saved.filter(x=>x!==i):[...saved,i];persist();render()}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.tab)));
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+render();
+</script>
+</body>
+</html>
